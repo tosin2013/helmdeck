@@ -634,6 +634,14 @@ func main() {
 			logger.Warn("register github pack failed", "pack", p.Name, "err", err)
 		}
 	}
+	// jira.create_issue (#80): Jira Cloud REST API v3 issue creation.
+	// The API token (or Data Center PAT / OAuth access token) comes
+	// from the vault, default credential name "jira-api-token"; the
+	// handler fails with an actionable invalid_input when it is
+	// missing, so registration is unconditional.
+	if err := packReg.Register(builtin.JiraCreateIssue(vaultStore, egressGuard)); err != nil {
+		logger.Warn("register jira.create_issue pack failed", "err", err)
+	}
 	// blog.publish (#68): registered unconditionally — body mode works
 	// without a gateway dispatcher. The dispatcher is wired in below
 	// inside the gateway-conditional block (see vision/research block)

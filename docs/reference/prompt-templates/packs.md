@@ -313,6 +313,25 @@ Use helmdeck__github-search to search {{TYPE}} for: {{QUERY}}.
 **Variables**
 - `{{QUERY}}` — search query (required). `{{TYPE}}` — `code` | `issues` | `prs` (optional).
 
+## Jira
+
+#### `jira.create_issue` — file one Jira Cloud issue
+
+**Template**
+```
+Use helmdeck__jira-create-issue to file a {{ISSUE_TYPE}} in Jira site {{SITE}} (project {{PROJECT}}) titled "{{SUMMARY}}" with description: {{DESCRIPTION}}
+```
+
+**Variables**
+- `{{SITE}}` — the `<site>` in `<site>.atlassian.net` (input `site`, required).
+- `{{PROJECT}}` — Jira project key (input `project`, required).
+- `{{ISSUE_TYPE}}` — issue type name, e.g. `Task` / `Bug` (input `issue_type`, required).
+- `{{SUMMARY}}` — one-line summary (input `summary`, required).
+- `{{DESCRIPTION}}` — plain text; the pack converts it to Atlassian Document Format (input `description`, optional).
+- `{{EMAIL}}` — account email for Basic auth (input `email`, required unless `auth` is `bearer`).
+
+**Notes** — needs vault `jira-api-token` (an API token for Basic auth, or a PAT / OAuth 2.0 access token with `auth: "bearer"`). Creates one issue per call; no bulk create and no priority/assignee/labels.
+
 ---
 
 ## Communication

@@ -1,6 +1,6 @@
 ---
 title: Agent skills (load into your MCP client prompt)
-description: Drop-in agent guidance for helmdeck's 57 capability packs. Teaches the LLM how to call each pack, retry transient errors, chain workflows, and file bug reports. Load this into your MCP client's system prompt.
+description: Drop-in agent guidance for helmdeck's 58 capability packs. Teaches the LLM how to call each pack, retry transient errors, chain workflows, and file bug reports. Load this into your MCP client's system prompt.
 keywords: [helmdeck, agent skills, MCP, system prompt, OpenClaw, Claude Code, Claude Desktop, Gemini CLI, capability packs, weak models]
 priority: 0.9
 changefreq: weekly
@@ -8,7 +8,7 @@ changefreq: weekly
 
 # Helmdeck Agent Skills
 
-**Load this file into your MCP client's system prompt or agent config.** It teaches the LLM how to use helmdeck's 57 capability packs correctly, retry transient errors, diagnose failures, chain multi-step workflows, and file bug reports.
+**Load this file into your MCP client's system prompt or agent config.** It teaches the LLM how to use helmdeck's 58 capability packs correctly, retry transient errors, diagnose failures, chain multi-step workflows, and file bug reports.
 
 The intent is the same across every client: this file's content must be in the model's context **before** it sees the user's first prompt. The mechanism varies — pick the subsection that matches your client.
 
@@ -83,7 +83,7 @@ Find the client's "system prompt" / "custom instructions" / "agent context" fiel
 
 ## You are connected to helmdeck
 
-Helmdeck is a browser automation and AI capability platform. You have access to up to 57 capability packs exposed as MCP tools (47 when no AI gateway is configured — the 10 LLM/vision packs are gated on a gateway). Each tool is a "capability pack" — a self-contained unit of work you can invoke by name.
+Helmdeck is a browser automation and AI capability platform. You have access to up to 58 capability packs exposed as MCP tools (48 when no AI gateway is configured — the 10 LLM/vision packs are gated on a gateway). Each tool is a "capability pack" — a self-contained unit of work you can invoke by name.
 
 ## Pack catalog
 
@@ -141,6 +141,9 @@ Every deck should **open with a title slide** (a single `#` deck title, plus a o
 - `github.post_comment` — Comment on an issue or PR.
 - `github.create_release` — Create a GitHub release.
 - `github.search` — Search code, issues, or repos.
+
+### Jira
+- `jira.create_issue` — Create ONE Jira Cloud issue (REST API v3). Requires `site` (the `<site>` in `<site>.atlassian.net` — never the full URL), `project` key, `issue_type` name (e.g. `Task`), and `summary`. `description` is plain text; the pack converts it to Atlassian Document Format, so do not pass ADF JSON. Default auth is Basic (account `email` + vault `jira-api-token`); set `auth: "bearer"` to send a Data Center PAT or OAuth 2.0 access token instead. It does not set priority, assignee, labels, or custom fields.
 
 ### Blog
 - `blog.publish` — Publish a post to a Ghost blog (live Admin API) OR write rendered markdown/HTML to the helmdeck artifact store. Two body modes: pass `body` directly OR pass `prompt+model` and the pack expands the body via the gateway LLM. Two formats: `markdown` (default; rendered via goldmark when Ghost wants HTML) or `html` (passes through). Vault credential `ghost-admin-key` (id:hexsecret) for Ghost destination. Composes naturally with `research.deep` (find sources) → `content.ground` (cite sources in the body) → `blog.publish` (ship it).

@@ -143,6 +143,11 @@ func TestTypedErrorContract_AllPacks(t *testing.T) {
 		{name: "github.create_release", pack: GitHubCreateRelease(nil)},
 		{name: "github.create_pr", pack: GitHubCreatePR(nil)},
 		{name: "github.search", pack: GitHubSearch(nil)},
+
+		// Jira pack — nil vault too; empty input errors before the
+		// credential lookup. The credential_invalid path is covered by
+		// jira_test.go with a real vault + stub server.
+		{name: "jira.create_issue", pack: JiraCreateIssue(nil, nil)},
 	}
 
 	for _, tc := range cases {

@@ -8,7 +8,7 @@ slug: /reference/packs/
 
 One page per shipped pack. Each page covers what the pack does, the input/output schema, vault credentials it depends on, how to invoke it from the CLI today and from the Management UI when that lands, the closed set of typed error codes it can return, and how it composes with other packs via session chaining.
 
-For a quick-lookup summary across all 57 packs (just the input/output contract), see **[`PACKS.md`](/PACKS)**. For agent-facing prompt guidance, see **[`SKILLS.md`](/integrations/SKILLS)**. This per-pack reference is the deep view.
+For a quick-lookup summary across all 58 packs (just the input/output contract), see **[`PACKS.md`](/PACKS)**. For agent-facing prompt guidance, see **[`SKILLS.md`](/integrations/SKILLS)**. This per-pack reference is the deep view.
 
 ## By family
 
@@ -20,6 +20,7 @@ For a quick-lookup summary across all 57 packs (just the input/output contract),
 | **repo** | `repo.fetch` · `repo.map` · `repo.push` | 🟡 [Tracking issue](https://github.com/tosin2013/helmdeck/labels/pack-family%2Frepo) |
 | **swe** | [swe.solve](repo/solve.md) | ✅ Documented |
 | **github** | `github.create_issue` · `github.list_issues` · [github.get_issue](github/get-issue.md) · `github.list_prs` · [github.create_pr](github/create-pr.md) · `github.post_comment` · `github.create_release` · `github.search` | 🟡 [Tracking issue](https://github.com/tosin2013/helmdeck/labels/pack-family%2Fgithub) |
+| **jira** | [jira.create_issue](jira/create-issue.md) | ✅ Documented |
 | **slides** | `slides.outline` · `slides.render` · `slides.narrate` | 🟡 [Tracking issue](https://github.com/tosin2013/helmdeck/labels/pack-family%2Fslides) |
 | **blog** | `blog.publish` · [blog.rewrite_for_audience](blog/rewrite-for-audience.md) | 🟡 [Tracking issue](https://github.com/tosin2013/helmdeck/labels/pack-family%2Fblog) |
 | **podcast** | `podcast.generate` | 🟡 [Tracking issue](https://github.com/tosin2013/helmdeck/labels/pack-family%2Fpodcast) |

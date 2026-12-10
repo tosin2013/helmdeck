@@ -1,6 +1,6 @@
 ---
 title: Capability pack catalog
-description: Reference table for every shipped helmdeck capability pack — input/output schema, session requirement, execution engine, vault credentials. 57 packs total.
+description: Reference table for every shipped helmdeck capability pack — input/output schema, session requirement, execution engine, vault credentials. 58 packs total.
 keywords: [helmdeck, capability packs, browser automation, web scraping, GitHub, vault, MCP, slides, vision, repo, filesystem]
 sidebar_label: PACKS reference
 priority: 0.9
@@ -9,7 +9,7 @@ changefreq: weekly
 
 # Helmdeck — Built-in Capability Pack Reference
 
-57 packs ship in the control plane binary (47 without an AI gateway configured — the 10 gateway-gated packs are the LLM/vision packs). All are available as MCP tools (via `/api/v1/mcp/sse` or `/api/v1/mcp/ws`) and as REST endpoints (`POST /api/v1/packs/<name>`).
+58 packs ship in the control plane binary (48 without an AI gateway configured — the 10 gateway-gated packs are the LLM/vision packs). All are available as MCP tools (via `/api/v1/mcp/sse` or `/api/v1/mcp/ws`) and as REST endpoints (`POST /api/v1/packs/<name>`).
 
 ## Quick reference
 
@@ -60,6 +60,8 @@ changefreq: weekly
 | `github.post_comment` | ❌ | GitHub REST | `{repo, issue_number, body}` | `{id, url}` |
 | `github.create_release` | ❌ | GitHub REST | `{repo, tag, name?, body?, draft?}` | `{id, url, upload_url}` |
 | `github.search` | ❌ | GitHub REST | `{query, type?}` | `{total_count, items[]}` |
+| **Jira** | | | | |
+| `jira.create_issue` | ❌ | Jira Cloud REST v3 + vault | `{site, project, issue_type, summary, description?, auth?, email?, credential?}` | `{issue_key, issue_id, url}` — description is plain text converted to Atlassian Document Format; vault `jira-api-token` as Basic (email + API token) or Bearer (PAT / OAuth 2.0 token). |
 | **Slides** | | | | |
 | `slides.outline` | ✅ | LLM | `{content, title?, author?, persona?, model}` | `{markdown, persona_used, has_title_slide}` — restate prose as a structured Marp deck (feed this to `slides.render`/`narrate`). Needs a gateway. |
 | `slides.render` | ✅ | Marp + Chromium + mmdc | `{markdown, format, mermaid?, hero_image_prompt?, hero_image_model?}` | `{artifact_key, hero_image_model_used?}` + PDF/PPTX artifact — `mermaid:true` (default) pre-renders ```` ```mermaid ```` fences to inline SVG; `hero_image_prompt` (v0.12.0 #146) chains `image.generate` and base64-inlines the result before slide 1. |
@@ -132,7 +134,7 @@ For MCP clients: when the artifact is an image under 1 MB, the MCP response incl
 
 ## Gateway-gated packs
 
-10 of the 57 packs require an AI gateway (a configured chat-completion provider). Without one, the binary registers 47 packs and these are absent: `vision.click_anywhere`, `vision.extract_visible_text`, `vision.fill_form_by_label`, `web.test`, `research.deep`, `content.ground`, `slides.outline`, `blog.rewrite_for_audience`, `hyperframes.compose`, `slides.narrate`. The newest pack, `av.validate`, has no gateway dependency (ffprobe + libavfilter + python3 are baked into the sidecar image).
+10 of the 58 packs require an AI gateway (a configured chat-completion provider). Without one, the binary registers 48 packs and these are absent: `vision.click_anywhere`, `vision.extract_visible_text`, `vision.fill_form_by_label`, `web.test`, `research.deep`, `content.ground`, `slides.outline`, `blog.rewrite_for_audience`, `hyperframes.compose`, `slides.narrate`. The newest pack, `av.validate`, has no gateway dependency (ffprobe + libavfilter + python3 are baked into the sidecar image).
 
 Beyond the built-ins, operators can register `cmd.*` subprocess packs (`HELMDECK_COMMAND_PACKS_DIR`) and install community packs from the marketplace (`helmdeck pack install <name>`); both appear in `tools/list` at runtime.
 
@@ -164,6 +166,7 @@ All packs live in `internal/packs/builtin/`. Registration happens in `cmd/contro
 | `image_generate.go` | `image.generate` |
 | `stock_search.go` | `stock.search` |
 | `github.go` | `github.*` (incl. `get_issue`, `create_pr`) |
+| `jira.go` | `jira.create_issue` |
 | `slides_outline.go` | `slides.outline` |
 | `slides_render.go` | `slides.render` |
 | `slides_narrate.go` | `slides.narrate` |
